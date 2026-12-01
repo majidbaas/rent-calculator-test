@@ -1,0 +1,45 @@
+:root{--navy:#12284c;--blue:#2a5ca8;--green:#0f8a5f;--red:#b3402f;--bg:#f4f6f9;--line:#e3e8ef;--mut:#667085}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1d2939;font:16px/1.8 Vazirmatn,"Segoe UI",Tahoma,system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 14px}
+.top{background:var(--navy);color:#fff;padding:14px 0;margin-bottom:16px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{margin:0;font-size:1.25rem}.top span{opacity:.8;font-size:.9rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+h2{margin:0 0 10px;font-size:1.1rem;color:var(--navy)}
+p{margin:6px 0}ul{margin:6px 0;padding-inline-start:20px}
+.formula{background:var(--navy);color:#fff;border-radius:10px;padding:14px;margin:12px 0;text-align:center;font:1.3rem/1.4 "Cambria Math","Times New Roman",serif}
+.vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px;font-size:.92rem;color:var(--mut)}
+.vars b{color:var(--navy);margin-inline-end:6px}
+.note{color:var(--mut);font-size:.88rem}
+.plain{background:#eef4ff;border-radius:10px;padding:12px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.grid.two{grid-template-columns:1fr 1fr;margin-top:12px}
+label{display:block;font-size:.92rem;color:var(--mut)}
+input:not([type=radio]){width:100%;margin-top:4px;padding:11px 12px;border:1px solid #cfd6e1;border-radius:10px;font:inherit;font-size:1.05rem;color:#111;text-align:right;background:#fff}
+input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:inherit;cursor:pointer;border:1px solid #cfd6e1;background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.alert{margin-top:12px;background:#fff4e5;border:1px solid #f5c26b;color:#7a4a00;border-radius:10px;padding:10px 12px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px;margin-top:8px;color:#1d2939;cursor:pointer}
+.opt input{margin-top:6px}.opt small{display:block;color:var(--mut)}
+.hero{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:12px;padding:18px;text-align:center}
+.hero small{display:block;opacity:.85}.hero strong{display:block;font-size:clamp(1.5rem,6vw,2.4rem);line-height:1.5}
+.hero em{font-style:normal;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 14px;font-size:.95rem}
+.hero.up em{background:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.cards div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.cards small{display:block;color:var(--mut);font-size:.82rem}.cards b{color:var(--navy)}
+.cards b.pos{color:var(--green)}.cards b.neg{color:var(--red)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.primary{background:var(--green);color:#fff;border-color:var(--green)}.ghost{color:var(--mut)}
+[hidden]{display:none!important}
+.owners{border-inline-start:5px solid var(--green)}
+.owners label{max-width:220px}.owners .cards{margin-top:12px}
+.shares{list-style:none;padding:0;margin:12px 0 0;max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.shares li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.shares li:last-child{border:0}.shares b{color:var(--navy)}
+.foot{text-align:center;color:var(--mut);font-size:.85rem;margin:18px 0 30px}
+@media(max-width:480px){.grid.two{grid-template-columns:1fr 1fr}.card{padding:14px}}
+@media print{body{background:#fff}.noprint,.chips,.opt input{display:none}.card{box-shadow:none;break-inside:avoid}.shares{max-height:none;overflow:visible}.top{background:#fff;color:#000;border-bottom:2px solid #000}.hero,.formula{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
