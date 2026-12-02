@@ -34,6 +34,28 @@ function init() {
   let state = {...DEF};
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 
+
+const transferParams = new URLSearchParams(window.location.search);
+const incomingRent = transferParams.get('rent');
+
+if (incomingRent !== null) {
+  const value = Number(incomingRent);
+
+  if (Number.isFinite(value) && value > 0) {
+    state.r0 = Math.round(value).toLocaleString('en-US');
+
+    transferParams.delete('rent');
+    transferParams.delete('source');
+
+    const remaining = transferParams.toString();
+    const cleanUrl = window.location.pathname +
+      (remaining ? '?' + remaining : '') +
+      window.location.hash;
+
+    window.history.replaceState({}, '', cleanUrl);
+  }
+}
+  
   $('today').textContent = 'تاریخ محاسبه: ' + new Intl.DateTimeFormat('fa-IR', {dateStyle: 'long'}).format(new Date());
 
   const money = el => {
