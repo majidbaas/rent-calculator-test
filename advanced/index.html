@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12284c">
+  <title>دستیار تعدیل و توافق اجاره</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+.transfer-dialog {
+  width: min(440px, calc(100% - 32px));
+  border: 1px solid #e3e8ef;
+  border-radius: 16px;
+  padding: 24px;
+  color: #12284c;
+  background: #fff;
+  box-shadow: 0 20px 60px #0003;
+}
+.transfer-dialog::backdrop {
+  background: #12284c88;
+  backdrop-filter: blur(3px);
+}
+.transfer-dialog h2 {
+  margin-top: 0;
+  font-size: 19px;
+}
+.transfer-details {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  margin: 18px 0;
+  border-radius: 12px;
+  background: #f4f6f9;
+}
+.transfer-details div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.transfer-details span {
+  color: #667085;
+  font-size: 13px;
+}
+.transfer-details b {
+  text-align: left;
+}
+.transfer-dialog .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.transfer-dialog button {
+  flex: 1;
+}
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>دستیار تعدیل و توافق اجاره</h1>
+      <span>ابزار محاسبه و مقایسه روش‌های تعدیل</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+  
+<nav class="calculator-switch" aria-label="انتخاب ماشین‌حساب">
+  <span>ابزارهای تعدیل اجاره</span>
+  <a href="../">← ماشین‌حساب تعدیل ثابت و متغیر</a>
+</nav>
+
+    <section class="card base-card">
+      <h2>اطلاعات پایه قرارداد</h2>
+      <p class="note">مبالغ قرارداد در زمان شروع را وارد کن. تمام روش‌ها بر اساس همین مبالغ محاسبه می‌شوند.</p>
+      <div class="grid base-grid">
+        <label>سال شروع قرارداد
+          <input id="baseYear" type="number" value="1399">
+        </label>
+        <label>مبلغ پایه رهن در زمان شروع (تومان)
+          <input id="baseDeposit" type="text" inputmode="numeric" value="500,000,000">
+        </label>
+        <label>اجاره ماهانه پایه در زمان شروع (تومان)
+          <input id="baseRent" type="text" inputmode="numeric" value="75,000,000">
+        </label>
+      </div>
+    </section>
+
+    <nav class="tabs card" aria-label="بخش‌های برنامه">
+      <div class="tab-group">
+        <span class="tab-group-title">روش‌های محاسبه</span>
+        <div class="tab-list">
+          <button class="tab on" data-tab="dollar">دلار</button>
+          <button class="tab" data-tab="inflation">تورم</button>
+          <button class="tab" data-tab="property">قیمت ملک</button>
+          <button class="tab" data-tab="fixed">درصد ثابت</button>
+<!--          <button class="tab" data-tab="combined">ترکیبی</button> … --> 
+        </div>
+      </div>
+      <div class="tab-group">
+        <span class="tab-group-title">بررسی و تصمیم‌گیری</span>
+        <div class="tab-list">
+          <button class="tab tab-special" data-tab="compare">مقایسه روش‌ها</button>
+        </div>
+      </div>
+      <div class="tab-group">
+        <span class="tab-group-title">ابزارهای کاربردی</span>
+        <div class="tab-list">
+          <button class="tab tab-tool" data-tab="exchange">تبدیل رهن و اجاره</button>
+          <button class="tab tab-tool" data-tab="owners">تقسیم بین مالکان</button>
+		  <button class="tab-tool" id="openVariableCalculator" type="button">
+                    انتقال مبلغ به ماشین‌حساب تعدیل ثابت و متغیر
+		  </button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="card method-panel" id="panel-dollar">
+      <h2>تعدیل بر اساس دلار</h2>
+      <p class="note">میزان تغییر نرخ دلار را محاسبه کن یا درصد تغییر را مستقیماً وارد کن.</p>
+      <div class="grid two">
+        <label>نرخ دلار در زمان قرارداد اولیه (تومان)
+          <input id="dollarOld" type="text" inputmode="numeric" value="17,000">
+        </label>
+        <label>نرخ فعلی دلار (تومان)
+          <input id="dollarNew" type="text" inputmode="numeric" value="300,000">
+        </label>
+      </div>
+      <label class="opt"><input type="checkbox" id="dollarDirect"><span>درصد تغییر را مستقیماً وارد می‌کنم</span></label>
+      <label>درصد تغییر دلار
+        <input id="dollarPercent" type="number" value="140" disabled>
+      </label>
+      <div class="grid two">
+        <label class="opt"><input type="checkbox" id="dollarRentOn" checked><span>تعدیل اجاره</span></label>
+        <label class="opt"><input type="checkbox" id="dollarDepositOn" checked><span>تعدیل رهن</span></label>
+      </div>
+      <div id="result-dollar" class="result-area"></div>
+    </section>
+
+    <section class="card method-panel" id="panel-inflation" hidden>
+      <h2>تعدیل بر اساس تورم سالانه</h2>
+      <p class="note">سال شروع از اطلاعات پایه قرارداد گرفته می‌شود. نرخ هر سال جداگانه و به‌صورت مرکب اعمال خواهد شد.</p>
+      <div class="grid">
+        <label>سال پایان
+          <input id="inflationEnd" type="number" value="1405">
+        </label>
+      </div>
+      <div id="inflationYears"></div>
+      <div class="actions"><button type="button" id="buildInflation">ساخت ردیف سال‌ها</button></div>
+      <div class="grid two">
+        <label class="opt"><input type="checkbox" id="inflationRentOn" checked><span>تعدیل اجاره</span></label>
+        <label class="opt"><input type="checkbox" id="inflationDepositOn" checked><span>تعدیل رهن</span></label>
+      </div>
+      <div id="result-inflation" class="result-area"></div>
+    </section>
+
+    <section class="card method-panel" id="panel-property" hidden>
+      <h2>تعدیل بر اساس قیمت ملک</h2>
+      <p class="note">تغییر ارزش ملک را مبنای تعدیل قرار بده.</p>
+      <div class="grid two">
+        <label>قیمت ملک در زمان قرارداد (تومان)
+          <input id="propertyOld" type="text" inputmode="numeric" value="5,000,000,000">
+        </label>
+        <label>قیمت فعلی ملک (تومان)
+          <input id="propertyNew" type="text" inputmode="numeric" value="10,000,000,000">
+        </label>
+      </div>
+      <label class="opt"><input type="checkbox" id="propertyDirect"><span>درصد تغییر را مستقیماً وارد می‌کنم</span></label>
+      <label>درصد تغییر قیمت ملک
+        <input id="propertyPercent" type="number" value="100" disabled>
+      </label>
+      <div class="grid two">
+        <label class="opt"><input type="checkbox" id="propertyRentOn" checked><span>تعدیل اجاره</span></label>
+        <label class="opt"><input type="checkbox" id="propertyDepositOn" checked><span>تعدیل رهن</span></label>
+      </div>
+      <div id="result-property" class="result-area"></div>
+    </section>
+
+    <section class="card method-panel" id="panel-fixed" hidden>
+      <h2>تعدیل با درصد ثابت سالانه</h2>
+      <p class="note">برای هر سال، درصد افزایش یا کاهش رهن و اجاره را جداگانه وارد کن. درصدها به‌ترتیب و به‌صورت مرکب محاسبه می‌شوند.</p>
+      <div class="grid">
+        <label>سال مقصد
+          <input id="fixedEnd" type="number" value="1405">
+        </label>
+      </div>
+      <div id="fixedYears"></div>
+      <div class="actions"><button type="button" id="buildFixed">ساخت ردیف سال‌ها</button></div>
+      <div id="result-fixed" class="result-area"></div>
+    </section>
+
+    <section class="card method-panel" id="panel-combined" hidden>
+      <h2>روش ترکیبی</h2>
+      <p class="note">ترکیبی از درصد ثابت و تغییر شاخص انتخابی. سهم هر عامل قابل تنظیم است.</p>
+      <div class="grid two">
+        <label>درصد ثابت اجاره<input id="combinedRentFixed" type="number" value="20"></label>
+        <label>درصد ثابت رهن<input id="combinedDepositFixed" type="number" value="20"></label>
+        <label>درصد تغییر شاخص<input id="combinedIndex" type="number" value="100"></label>
+        <label>سهم عامل ثابت (درصد)<input id="combinedFixedWeight" type="number" min="0" max="100" value="50"></label>
+      </div>
+      <div id="result-combined" class="result-area"></div>
+    </section>
+
+    <section class="card method-panel" id="panel-compare" hidden>
+      <h2>مقایسه روش‌ها</h2>
+      <p class="note">خروجی روش‌های مختلف را کنار هم ببین و برای مذاکره مقایسه کن.</p>
+      <div id="comparisonResults"></div>
+    </section>
+
+    <section class="card method-panel" id="panel-exchange" hidden>
+      <h2>تبدیل رهن و اجاره</h2>
+      <p class="note">ابتدا روش محاسبه را انتخاب کن. رهن کامل معادل از رهن و اجاره همان روش به دست می‌آید.</p>
+      <div class="grid two">
+        <label>مبنای محاسبه
+          <select id="exchangeMethod">
+            <option value="dollar">دلار</option>
+            <option value="inflation">تورم</option>
+            <option value="property">قیمت ملک</option>
+            <option value="fixed">درصد ثابت</option>
+            <option value="combined">روش ترکیبی</option>
+          </select>
+        </label>
+        <label>نرخ تبدیل ماهانه (درصد)
+          <input id="exchangeRate" type="number" min="0.1" step="0.1" value="3">
+        </label>
+      </div>
+      <div class="source-summary" id="exchangeSource"></div>
+      <div class="grid two">
+        <label>گام تغییر رهن (میلیون تومان)
+          <select id="exchangeStep">
+            <option value="20">۲۰ میلیون</option>
+            <option value="30">۳۰ میلیون</option>
+            <option value="50">۵۰ میلیون</option>
+          </select>
+        </label>
+        <label>مبلغ رهن انتخابی (تومان)
+          <input id="selectedDepositText" type="text" inputmode="numeric" value="500,000,000">
+        </label>
+      </div>
+      <input id="selectedDeposit" type="range" min="0" max="1000000000" step="20000000" value="500000000" aria-label="مبلغ رهن انتخابی">
+      <div id="exchangeResults"></div>
+      <p class="note">نرخ تبدیل قابل توافق است و در این ابزار صرفاً به‌عنوان فرض محاسباتی استفاده می‌شود.</p>
+    </section>
+
+    <section class="card method-panel owners" id="panel-owners" hidden>
+      <h2>تقسیم مبلغ بین مالکان</h2>
+      <p class="note">روش محاسبه را انتخاب کن و سپس مبلغ نهایی رهن و اجاره را مساوی یا بر اساس درصد سهم هر مالک تقسیم کن.</p>
+      <div class="grid two">
+        <label>مبنای محاسبه
+          <select id="ownerMethod">
+            <option value="dollar">دلار</option>
+            <option value="inflation">تورم</option>
+            <option value="property">قیمت ملک</option>
+            <option value="fixed">درصد ثابت</option>
+            <option value="combined">روش ترکیبی</option>
+          </select>
+        </label>
+        <label>تعداد مالکان (۱ تا ۲۰۰)
+          <input id="ownerCount" type="number" min="1" max="200" value="3">
+        </label>
+      </div>
+      <div class="mode-switch">
+        <label class="opt"><input type="radio" name="ownerMode" value="equal" checked><span>تقسیم مساوی</span></label>
+        <label class="opt"><input type="radio" name="ownerMode" value="custom"><span>تقسیم با درصد دلخواه</span></label>
+      </div>
+      <div id="ownerRows"></div>
+      <div id="ownerResults"></div>
+      <div class="actions noprint">
+        <button type="button" class="primary" id="copyOwnerResults">کپی سهم مالکان</button>
+        <button type="button" id="printResults">چاپ / ذخیره PDF</button>
+      </div>
+    </section>
+
+    <section class="card" id="summarySection">
+      <h2>خلاصه محاسبات</h2>
+      <div id="mainSummary"><p class="note">پس از تکمیل محاسبات، نتیجه روش انتخابی اینجا نمایش داده می‌شود.</p></div>
+      <div class="actions noprint">
+        <button type="button" id="copyResults">کپی نتایج روش‌ها</button>
+        <button type="button" id="printSummary">چاپ / ذخیره PDF</button>
+      </div>
+    </section>
+
+
+<dialog id="transferDialog" class="transfer-dialog">
+  <h2>انتقال اطلاعات به ماشین‌حساب دیگر</h2>
+  <p>اطلاعات زیر از محاسبه فعلی آماده انتقال است:</p>
+
+  <div class="transfer-details">
+    <div>
+      <span>روش محاسبه</span>
+      <b id="transferMethodName">—</b>
+    </div>
+    <div>
+      <span>اجاره ماهانه پیشنهادی</span>
+      <b id="transferRent">—</b>
+    </div>
+  </div>
+
+  <p class="note">
+    با تأیید شما، مبلغ اجاره به‌عنوان اجاره پایه در ماشین‌حساب تعدیل ثابت و متغیر قرار می‌گیرد.
+  </p>
+
+  <div class="actions">
+    <button type="button" class="primary" id="transferYes">بله، منتقل شود</button>
+    <button type="button" id="transferNo">خیر، بدون انتقال باز شود</button>
+  </div>
+</dialog>
+
+    <footer class="foot">دستیار تعدیل و توافق اجاره</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12284c">
+<title>ماشین‌حساب تعدیل اجاره</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>ماشین‌حساب تعدیل اجاره</h1><span id="today"></span></div></header>
+<main class="wrap">
+
+<nav class="calculator-switch" aria-label="انتخاب ماشین‌حساب">
+  <span>ماشین‌حساب تعدیل ثابت و متغیر</span>
+  <a href="./advanced/">ماشین‌حساب پیشرفته تعدیل اجاره ←</a>
+</nav>
+
+
+
+<section class="card intro">
+  <details class="intro-details">
+    <summary>
+      <span>راهنما و فرمول محاسبه</span>
+      <span class="summary-hint">مشاهده توضیحات</span>
+    </summary>
+
+    <div class="intro-content">
+      <h2>محاسبه اجاره با فرمول تعدیل نرخ ارز</h2>
+
+      <p>در این روش، مبلغ اجاره از دو بخش تشکیل می‌شود:</p>
+
+      <ul>
+        <li><b>بخش ثابت:</b> درصدی از اجاره پایه که بدون تغییر باقی می‌ماند.</li>
+        <li><b>بخش متغیر:</b> درصدی از اجاره پایه که متناسب با تغییر نرخ ارز تعدیل می‌شود.</li>
+      </ul>
+
+      <p>به این ترتیب، تمام اجاره به نرخ ارز وابسته نیست و فقط سهم تعیین‌شده‌ای از آن تغییر می‌کند.</p>
+
+      <div class="formula" dir="ltr">
+        R₁ = R₀ × [F + V × (D₁ / D₀)]
+      </div>
+
+      <div class="vars">
+        <span><b>R₁</b> اجاره ماهانه جدید</span>
+        <span><b>R₀</b> اجاره ماهانه پایه</span>
+        <span><b>F</b> سهم ثابت (اعشاری)</span>
+        <span><b>V</b> سهم متغیر (اعشاری)</span>
+        <span><b>D₀</b> نرخ ارز مبنا</span>
+        <span><b>D₁</b> نرخ ارز جدید</span>
+      </div>
+
+      <p class="note">
+        شرط: F + V = 1 — نمونه ۵۰/۵۰:
+        R₁ = R₀ × [0.5 + 0.5 × (D₁ / D₀)]
+      </p>
+
+      <p class="plain" id="plain"></p>
+    </div>
+  </details>
+</section>
+
+<section class="card">
+  <h2>ورودی‌ها</h2>
+  <div class="grid">
+    <label>اجاره ماهانه پایه (تومان)<input id="r0" class="money" inputmode="decimal" dir="ltr"></label>
+    <label>نرخ ارز مبنا (تومان)<input id="d0" class="money" inputmode="decimal" dir="ltr"></label>
+    <label>نرخ ارز جدید (تومان)<input id="d1" class="money" inputmode="decimal" dir="ltr"></label>
+  </div>
+  <div class="chips" id="chips">
+    <button type="button" data-f="50">۵۰ ثابت / ۵۰ متغیر</button>
+    <button type="button" data-f="60">۶۰ / ۴۰</button>
+    <button type="button" data-f="70">۷۰ / ۳۰</button>
+    <button type="button" data-f="80">۸۰ / ۲۰</button>
+    <button type="button" data-f="custom">درصد دلخواه</button>
+  </div>
+  <div class="grid two">
+    <label>درصد بخش ثابت<input id="fp" inputmode="decimal" dir="ltr"></label>
+    <label>درصد بخش متغیر<input id="vp" inputmode="decimal" dir="ltr"></label>
+  </div>
+  <div id="alert" class="alert" hidden></div>
+  <div id="transferNotice" class="transfer-notice" hidden>✓ مبلغ پایه از ماشین‌حساب پیشرفته دریافت شد.</div>
+</section>
+
+<section class="card">
+  <h2>رفتار محاسبه در صورت کاهش نرخ ارز</h2>
+  <label class="opt"><input type="radio" name="mode" value="sym" checked>
+    <span><b>محاسبه متقارن</b><small>اگر نرخ ارز کاهش پیدا کند، اجاره نیز متناسب با همان فرمول کاهش می‌یابد.<br><bdi dir="ltr">R₁ = R₀ × [F + V × (D₁ / D₀)]</bdi></small></span></label>
+  <label class="opt"><input type="radio" name="mode" value="floor">
+    <span><b>عدم کاهش اجاره پایه</b><small>اگر نرخ ارز کاهش پیدا کند، اجاره از مبلغ پایه کمتر نمی‌شود.<br><bdi dir="ltr">R₁ = R₀ × [F + V × max(1, D₁ / D₀)]</bdi></small></span></label>
+</section>
+
+<section class="card" id="report">
+  <h2>نتیجه</h2>
+  <div class="hero"><small>اجاره ماهانه جدید</small><strong id="o-r1">—</strong><em id="o-delta">—</em></div>
+  <div class="cards">
+    <div><small>اجاره پایه</small><b id="o-r0">—</b></div>
+    <div><small>بخش ثابت</small><b id="o-fixed">—</b></div>
+    <div><small>بخش متغیر پس از تعدیل</small><b id="o-var">—</b></div>
+    <div><small>تغییر اجاره (تومان)</small><b id="o-d">—</b></div>
+    <div><small>تغییر اجاره (درصد)</small><b id="o-p">—</b></div>
+    <div><small>تغییر نرخ ارز</small><b id="o-fx">—</b></div>
+  </div>
+  <div class="actions noprint">
+    <button type="button" id="copy" class="primary">کپی نتیجه</button>
+    <button type="button" id="print">چاپ / ذخیره PDF</button>
+    <button type="button" id="reset" class="ghost">بازنشانی</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>جدول سناریوها</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>سناریو</th><th>نرخ ارز فرضی</th><th>اجاره محاسبه‌شده</th><th>تغییر نسبت به پایه</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>نمودار مقایسه‌ای</h2>
+  <div class="legend"><span><i class="l1"></i>اجاره تعدیل‌شده</span><span><i class="l2"></i>اجاره پایه</span><span><i class="l3"></i>نرخ فعلی</span></div>
+  <svg id="chart" viewBox="0 0 640 280" role="img" aria-label="نمودار اجاره بر حسب تغییر نرخ ارز"></svg>
+  <p class="note">محور افقی: درصد تغییر نرخ ارز نسبت به نرخ مبنا</p>
+</section>
+
+<p class="foot">این ابزار صرفاً یک ماشین‌حساب و ابزار سناریوسازی است.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
